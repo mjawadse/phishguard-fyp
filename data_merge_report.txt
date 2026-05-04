@@ -1,0 +1,79 @@
+======================================================================
+PHISHING DATASET MERGE REPORT
+Generated: 2026-04-16 20:06:01
+MSc Dissertation: Muhammad Jawad (B01766483)
+======================================================================
+
+--- SOURCE DATASETS ---
+1. PhishTank (verified_online.csv):        56738 phishing URLs
+2. OpenPhish (feed.txt):                     299 phishing URLs
+3. Mendeley URL dataset.csv:              440764 total
+   - Phishing:                             95353
+   - Legitimate:                          345411
+4. Mendeley Phishing URLs.csv:            52585 phishing URLs
+5. Tranco Top 1M (top-1m.csv):           999966 legitimate domains
+6. UCI Phishing Websites (ARFF):           11055 instances (30 pre-extracted features)
+
+--- CLEANING APPLIED ---
+- Removed URLs without valid http(s):// scheme
+- Removed URLs shorter than 10 or longer than 2048 characters
+- Removed URLs with base64-encoded content (HTML/PHP injections)
+- Removed URLs containing User-Agent strings
+- Removed URLs pointing to binary files (.dll, .exe, .zip, etc.)
+- Normalized URLs (lowercase scheme, strip trailing slashes)
+- Removed exact duplicate URLs within each source
+- Resolved cross-source label conflicts (conservative: any phishing -> phishing)
+- Validated Tranco domains with regex pattern matching
+
+--- FINAL MERGED DATASET ---
+Total instances:        100000
+Phishing (label=1):     50000
+Legitimate (label=0):   50000
+Columns: ['id', 'url', 'domain', 'url_length', 'label', 'source']
+
+Label balance ratio:    50000:50000
+
+--- MERGED DATASET SOURCE BREAKDOWN ---
+label                       0      1
+source                              
+mendeley_phishing_urls      0  10673
+mendeley_url_dataset    12952  24629
+openphish                   0     82
+phishtank                   0  14616
+tranco                  37048      0
+
+--- URL LENGTH STATISTICS ---
+
+Legitimate:
+  Mean:   31.2 chars
+  Median: 23.0 chars
+  Min:    12 chars
+  Max:    257 chars
+  Std:    20.6 chars
+
+Phishing:
+  Mean:   62.4 chars
+  Median: 44.0 chars
+  Min:    12 chars
+  Max:    1992 chars
+  Std:    61.6 chars
+
+--- UCI DATASET (Separate) ---
+Total instances:  11055
+Features:         31
+Label distribution: {1: 6157, 0: 4898}
+
+--- FILES GENERATED ---
+1. /home/z/my-project/download/merged_phishing_dataset.csv
+   Size: 8.78 MB
+2. /home/z/my-project/download/uci_phishing_features.csv
+   Size: 0.77 MB
+3. This Python script: merge_phishing_datasets.py
+
+--- NEXT STEPS ---
+1. Feature Extraction: Extract 15 URL-based + 12 domain metadata features
+2. NLP Feature Extraction: Apply TF-IDF (max 10,000 features, n-gram 1,2)
+3. Combine into 77-dimensional feature vectors
+4. Train/Test split: 80-20 with 5-fold cross-validation
+5. Model training: Random Forest, SVM, XGBoost, LSTM, BERT
+6. Evaluate: Accuracy, Precision, Recall, F1, ROC-AUC
